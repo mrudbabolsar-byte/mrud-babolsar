@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <title>اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار | پیگیری روند پرونده و ثبت درخواست</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310375c' stroke-width='2'%3E%3Cpath d='M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6'/%3E%3C/svg%3E" />
+  <meta name="description"
+    content="سامانه رسمی پیگیری آنلاین روند پرونده و درخواست، بررسی قوانین و مدارک، ثبت غیرحضوری درخواست و ثبت بازخورد مراجعه‌کنندگان اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار." />
+  <link rel="stylesheet" href="styles.css?v=32" />
+  <script src="https://tapi.bale.ai/miniapp.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" data-nav="home" role="button" tabindex="0">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18" />
+            <path d="M5 21V7l7-4 7 4v14" />
+            <path d="M9 21v-6h6v6" />
+            <path d="M9 10h.01M15 10h.01" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 id="headerOfficeName">اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار</h1>
+          <p id="headerOfficeSubtitle">سامانه یکپارچه ثبت درخواست و پیگیری روند پرونده‌ها</p>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="باز کردن منو">☰</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
+        <button type="button" class="nav-btn is-active" data-nav="home">صفحه اصلی</button>
+        <button type="button" class="nav-btn" data-nav="track">پیگیری روند پرونده</button>
+        <button type="button" class="nav-btn" data-nav="intake">ثبت درخواست</button>
+        <button type="button" class="nav-btn" data-nav="rules">قوانین و مدارک</button>
+        <button type="button" class="nav-btn" data-nav="ai">دستیار هوشمند</button>
+        <button type="button" class="nav-btn" data-nav="feedback">بازخورد</button>
+      </nav>
+
+      <button type="button" class="a11y-toggle" id="easyReadToggle" aria-pressed="false" aria-label="تغییر اندازه متن و دکمه‌ها (حالت درشت)" title="بزرگ‌نمایی نوشته‌ها و دکمه‌ها">الف+</button>
+    </div>
+  </header>
+
+  <div class="preview-banner hidden" id="previewBanner">
+    <div class="container">
+      حالت پیش‌نمایش آزمایشی فعال است — برای تست پیگیری، کد رهگیری <strong>ED-1405-1001</strong> (تکمیل‌شده) یا
+      <strong>ED-1405-1002</strong> (نقص مدارک) با کد ملی <strong>0010350829</strong> قابل بررسی است.
+    </div>
+  </div>
+
+  <main class="site-main">
+    <div class="container">
+
+      <!-- ==================== ۱. صفحه اصلی ==================== -->
+      <section class="view is-active" id="view-home">
+        <div class="hero">
+          <div>
+            <div class="hero-badge">
+              <span>●</span>
+              <span id="heroHoursBadge">ساعات کاری: شنبه تا چهارشنبه، ۰۸:۰۰ تا ۱۳:۰۰</span>
+            </div>
+            <h2>پیگیری شفاف روند پرونده و ثبت غیرحضوری درخواست</h2>
+            <p>
+              همواره پذیرای حضور گرم شما در اداره هستیم. این سامانه برای جلوگیری از معطلی، صرفه‌جویی در وقت و پیگیری سریع‌تر درخواست شما فراهم شده است تا بدون نیاز به رفت‌وآمد مکرر، مدارک را ثبت کرده و روند رسیدگی به پرونده‌تان را آنلاین دنبال کنید.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-white" data-nav="track">پیگیری روند پرونده</button>
+              <button type="button" class="btn btn-outline-white" data-nav="intake">ثبت درخواست جدید</button>
+            </div>
+          </div>
+
+          <div class="hero-info-card">
+            <div class="hero-info-row">
+              <span>روزهای کاری</span>
+              <strong id="infoWorkingDays">شنبه تا چهارشنبه</strong>
+            </div>
+            <div class="hero-info-row">
+              <span>ساعت کاری اداره</span>
+              <strong id="infoWorkingHours">۰۸:۰۰ تا ۱۳:۰۰</strong>
+            </div>
+            <div class="hero-info-row">
+              <span>پذیرش حضوری</span>
+              <strong id="infoMorningBlock">۰۸:۰۰ تا ۱۲:۰۰</strong>
+            </div>
+            <div class="hero-info-row">
+              <span>بازه تماس‌های پیگیری</span>
+              <strong id="infoFollowupBlock">۱۲:۰۰ تا ۱۳:۰۰</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-tile" data-nav="track">
+            <strong>پیگیری روند پرونده</strong>
+            <span>مشاهده آنلاین مرحله رسیدگی، یادداشت کارشناس و اقدام بعدی</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="intake">
+            <strong>ثبت درخواست جدید</strong>
+            <span>بارگذاری مدارک و دریافت کد رهگیری؛ هماهنگی زمان در صورت نیاز</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="rules">
+            <strong>قوانین و چک‌لیست مدارک</strong>
+            <span>بررسی پیش‌نیاز هر خدمت پیش از ثبت درخواست</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="feedback">
+            <strong>ثبت پیشنهاد و شکایت</strong>
+            <span>با نام یا ناشناس همراه با کد پیگیری</span>
+          </button>
+          <button type="button" class="quick-tile" data-nav="civic" style="border-top:3px solid #15803d;">
+            <strong>صیانت از اراضی و ساخت‌وساز</strong>
+            <span>مشارکت با ارسال تصویر و موقعیت مکانی</span>
+          </button>
+        </div>
+
+        <div class="help-strip">
+          <div>
+            <strong>اگر نوشتن یا استفاده از سامانه برایتان دشوار است:</strong>
+            <span>کافی است شماره تماس خود را بگذارید تا همکاران دفتر در ساعات کاری برای راهنمایی یا ثبت درخواست با شما تماس بگیرند.</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnOpenCallback">درخواست تماس راهنما</button>
+        </div>
+
+        <div class="trust-stats-strip hidden" id="publicStatsBar" aria-label="آمار شفاف پاسخ‌گویی">
+          <div class="trust-stat">
+            <span>درخواست ثبت‌شده</span>
+            <strong id="statTotalReqs">—</strong>
+          </div>
+          <div class="trust-stat">
+            <span>بررسی‌شده / در حال اقدام</span>
+            <strong id="statReviewedReqs">—</strong>
+          </div>
+          <div class="trust-stat">
+            <span>میانگین پاسخ‌گویی</span>
+            <strong id="statAvgDays">—</strong>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h3>راهنمای تصویری و مرحله‌ای انجام کار در اداره</h3>
+            <p>چهار گام ساده برای تکمیل بی‌نقص و سریع درخواست شما</p>
+          </div>
+        </div>
+        <div class="steps-grid" id="guideStepsContainer"></div>
+
+        <div class="section-head">
+          <div>
+            <h3>آخرین اخبار و اطلاعیه‌ها</h3>
+            <p>اطلاعیه‌های رسمی و تغییرات زمان‌بندی خدمات</p>
+          </div>
+        </div>
+        <div class="news-grid" id="newsContainer"></div>
+      </section>
+
+      <!-- ==================== ۲. قوانین و مدارک ==================== -->
+      <section class="view" id="view-rules">
+        <div class="section-head">
+          <div>
+            <h2>قوانین، شرایط و مدارک مورد نیاز مراجعه‌کنندگان</h2>
+            <p>برای تسهیل و تسریع در انجام کار، پیش از ثبت درخواست مدارک موضوع مورد نظرتان را بررسی و آماده فرمایید.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-nav="ai">سوالی دارید؟ دستیار هوشمند ←</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="rulesSearch" class="search-input"
+            placeholder="جست‌وجو در موضوع، قوانین یا مدارک..." />
+          <div class="chips" id="rulesCategories"></div>
+        </div>
+
+        <div class="rules-list" id="rulesListContainer"></div>
+
+        <div class="card" style="margin-top:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0; color:var(--primary); font-size:1.05rem;">راهنمای ثبت‌نام در سامانه‌های دیگر و فرم‌های قابل دانلود</h3>
+              <p style="margin:4px 0 0; font-size:0.86rem; color:var(--text-muted);">مراحل ثبت‌نام، فایل‌های PDF راهنما و فرم‌های مورد نیاز (با مشخص‌بودن نیاز یا عدم نیاز به مراجعه بعدی به اداره)</p>
+            </div>
+            <div class="chips" id="gfFilterChips">
+              <button type="button" class="chip is-active" data-gffilter="ALL">همه</button>
+              <button type="button" class="chip" data-gffilter="چک‌لیست مدارک">چک‌لیست مدارک</button>
+              <button type="button" class="chip" data-gffilter="راهنمای مراحل">راهنمای مراحل</button>
+              <button type="button" class="chip" data-gffilter="راهنمای سامانه">راهنمای سامانه</button>
+              <button type="button" class="chip" data-gffilter="فرم خام">فرم‌های خام</button>
+              <button type="button" class="chip" data-gffilter="راهنمای صوتی">راهنمای صوتی</button>
+            </div>
+          </div>
+          <div id="guidesFormsContainer" class="news-grid"></div>
+        </div>
+
+        <div class="card" style="margin-top:20px; background:#f8fafc;">
+          <h3 style="margin:0 0 8px; color:var(--primary); font-size:1rem;">درگاه‌ها و مراجع رسمی استعلام قوانین</h3>
+          <p style="margin:0 0 12px; font-size:0.86rem; color:var(--text-muted);">
+            برای مشاهده متن کامل قوانین، آیین‌نامه‌ها و آخرین بخشنامه‌ها می‌توانید به درگاه‌های رسمی زیر مراجعه نمایید:
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-outline" href="https://my.mrud.ir" target="_blank" rel="noopener noreferrer">پنجره واحد
+              وزارتخانه (my.mrud.ir)</a>
+            <a class="btn btn-outline" href="https://amlak.mrud.ir" target="_blank" rel="noopener noreferrer">سامانه ملی
+              املاک و اسکان</a>
+            <a class="btn btn-outline" href="https://saman.mrud.ir" target="_blank" rel="noopener noreferrer">سامانه
+              طرح‌های حمایتی مسکن</a>
+            <a class="btn btn-outline" href="https://hmi.mrud.ir" target="_blank" rel="noopener noreferrer">اطلاعات بازار
+              املاک (سابا)</a>
+            <a class="btn btn-outline" href="https://qavanin.ir" target="_blank" rel="noopener noreferrer">سامانه ملی
+              قوانین و مقررات</a>
+            <a class="btn btn-outline" href="https://rc.majlis.ir" target="_blank" rel="noopener noreferrer">مرکز
+              پژوهش‌های مجلس</a>
+            <a class="btn btn-outline" href="https://rrk.ir" target="_blank" rel="noopener noreferrer">روزنامه رسمی
+              کشور</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ۳. ثبت درخواست و پیگیری روند ==================== -->
+      <section class="view" id="view-intake">
+        <div class="section-head">
+          <div>
+            <h2>ثبت درخواست و پیگیری روند</h2>
+            <p>بدون نیاز به حساب کاربری — درخواست خود یا وقت دفترخانه (غیرحضوری) را ثبت کنید و با کد رهگیری تمام مراحل رسیدگی را آنلاین دنبال کنید.</p>
+          </div>
+        </div>
+
+        <div class="sub-tabs" role="tablist" style="margin-bottom:16px;">
+          <button type="button" class="sub-tab is-active" id="tabIntakeMain">ثبت درخواست و نوبت حضوری</button>
+          <button type="button" class="sub-tab" id="tabIntakeNotary">وقت دفترخانه (غیرحضوری)</button>
+        </div>
+
+        <div id="intakeMainPanel">
+          <div class="wizard-steps" id="wizardIndicator">
+            <div class="w-step is-active" data-step="1"><span class="w-num">۱</span>انتخاب خدمت و مدارک</div>
+            <div class="w-step" data-step="2"><span class="w-num">۲</span>مشخصات و بارگذاری</div>
+            <div class="w-step" data-step="3"><span class="w-num">۳</span>انتخاب نوبت صبح</div>
+            <div class="w-step" data-step="4"><span class="w-num">۴</span>تایید و کد رهگیری</div>
+          </div>
+
+          <div class="card">
+            <!-- گام ۱ -->
+            <div id="intakeStep1">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="intakeServiceSelect">موضوع درخواست (امورات متقاضی محور)</label>
+                  <select id="intakeServiceSelect">
+                    <option value="">— یک موضوع را انتخاب کنید —</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="intakeServicePreview" class="hidden"></div>
+
+              <div class="wizard-actions">
+                <button type="button" class="btn btn-outline" data-nav="rules">مشاهده همه قوانین</button>
+                <button type="button" class="btn btn-primary" id="btnToStep2" disabled>تایید مدارک و ادامه ←</button>
+              </div>
+            </div>
+
+            <!-- گام ۲ -->
+            <div id="intakeStep2" class="hidden">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="intakeFullName">نام و نام خانوادگی متقاضی *</label>
+                  <input type="text" id="intakeFullName" placeholder="مثال: علی رضایی" required />
+                </div>
+                <div class="field">
+                  <label for="intakeNationalId">کد ملی (۱۰ رقم) *</label>
+                  <input type="text" id="intakeNationalId" inputmode="numeric" maxlength="10"
+                    placeholder="مثال: 0010350829" dir="ltr" />
+                  <span class="field-error hidden" id="nidError">کد ملی واردشده معتبر نیست.</span>
+                </div>
+                <div class="field">
+                  <label for="intakePhone">شماره تماس فعال *</label>
+                  <input type="tel" id="intakePhone" inputmode="tel" maxlength="11" placeholder="09111234567"
+                    dir="ltr" />
+                  <span class="field-error hidden" id="phoneError">شماره تماس معتبر نیست (مثال: 09111234567).</span>
+                </div>
+                <div class="field">
+                  <label for="intakeSelectedServiceLabel">خدمت انتخاب‌شده</label>
+                  <input type="text" id="intakeSelectedServiceLabel" readonly style="background: var(--surface-alt);" />
+                </div>
+                <div class="field full">
+                  <label class="check-row" id="intakeForOtherRow" style="margin-bottom:0; cursor:pointer;">
+                    <input type="checkbox" id="intakeForOther" />
+                    <span>این درخواست را برای <strong>پدر، مادر یا یکی از بستگان</strong> ثبت می‌کنم (پیام‌ها و نوبت‌ها به شماره همراه ارسال شود)</span>
+                  </label>
+                </div>
+                <div class="field hidden" id="repNameField">
+                  <label for="intakeRepName">نام همراه / نماینده خانوادگی *</label>
+                  <input type="text" id="intakeRepName" placeholder="مثال: رضا محمدی (فرزند متقاضی)" />
+                </div>
+                <div class="field hidden" id="repPhoneField">
+                  <label for="intakeRepPhone">شماره تماس همراه مطلع *</label>
+                  <input type="tel" id="intakeRepPhone" inputmode="tel" maxlength="11" placeholder="09111234567" dir="ltr" />
+                </div>
+                <div class="field full">
+                  <label for="intakeDescription">شرح کوتاه درخواست</label>
+                  <textarea id="intakeDescription" rows="3"
+                    placeholder="توضیحات تکمیلی، شماره پلاک ثبتی یا جزئیات مهم پرونده..."></textarea>
+                </div>
+                <div class="field full">
+                  <label for="intakeFilesInput" id="intakeUploadLabel">بارگذاری تصویر مدارک (PDF، JPG، PNG — حداکثر ۵
+                    فایل، هر فایل ۵ مگابایت)</label>
+                  <div class="dropzone" id="fileDropzone">
+                    <p style="margin:0; font-weight:700; color:var(--primary);">فایل‌ها را اینجا رها کنید یا برای انتخاب
+                      کلیک کنید</p>
+                    <p style="margin:4px 0 0; font-size:0.82rem; color:var(--text-muted);">فایل‌های شما به‌صورت محرمانه
+                      صرفاً در اختیار کارشناس رسیدگی‌کننده قرار می‌گیرند.</p>
+                    <input type="file" id="intakeFilesInput" multiple
+                      accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx" class="hidden" />
+                  </div>
+                  <div class="file-list" id="selectedFilesList"></div>
+                </div>
+              </div>
+
+              <div class="wizard-actions">
+                <button type="button" class="btn btn-outline" id="btnBackToStep1">→ بازگشت</button>
+                <button type="button" class="btn btn-primary" id="btnToStep3">ادامه به انتخاب نوبت ←</button>
+              </div>
+            </div>
+
+            <!-- گام ۳ -->
+            <div id="intakeStep3" class="hidden">
+              <div class="alert alert-info" id="bookingBlockNotice">
+                همواره پذیرای حضور شما در روزهای کاری <strong>شنبه تا چهارشنبه</strong> هستیم. انتخاب زمان در ساعات صبح
+                (<strong>۰۸:۰۰ تا ۱۲:۰۰</strong>) <strong>محدودیت مراجعه نیست</strong>؛ بلکه برای جلوگیری از معطلی و آماده بودن کارشناس مرتبط هنگام حضور شماست. بازه <strong>۱۲:۰۰ تا ۱۳:۰۰</strong> به تماس‌های پیگیری اختصاص دارد.
+              </div>
+
+              <div id="inPersonBookingArea" class="booking-layout">
+                <div>
+                  <h4 style="margin:0 0 10px; color:var(--primary);">۱. انتخاب روز از تقویم شمسی</h4>
+                  <div id="jalaliCalendarContainer"></div>
+                </div>
+                <div>
+                  <h4 style="margin:0 0 10px; color:var(--primary);">۲. انتخاب ساعت آزاد</h4>
+                  <div id="slotsStatusBox" class="alert alert-info" style="margin-top:0;">
+                    لطفاً یک روز کاری را از تقویم انتخاب کنید.
+                  </div>
+                  <div class="slots-grid" id="slotsContainer"></div>
+                </div>
+              </div>
+
+              <div id="remoteServiceArea" class="alert alert-success hidden">
+                این خدمت به‌صورت <strong>غیرحضوری</strong> انجام می‌شود و نیازی به انتخاب نوبت حضوری ندارید.
+              </div>
+
+              <div class="wizard-actions">
+                <button type="button" class="btn btn-outline" id="btnBackToStep2">→ بازگشت</button>
+                <button type="button" class="btn btn-accent" id="btnSubmitRequest">ثبت نهایی درخواست و دریافت کد
+                  رهگیری</button>
+              </div>
+            </div>
+
+            <!-- گام ۴ (رسید) -->
+            <div id="intakeStep4" class="hidden">
+              <div class="receipt-box" id="receiptContent"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="intakeNotaryPanel" class="card hidden">
+          <h3 style="margin:0 0 6px; color:var(--primary);">دریافت وقت دفترخانه (غیرحضوری)</h3>
+          <p style="margin:0 0 18px; color:var(--text-muted); font-size:0.9rem;">بدون نیاز به مراجعه حضوری به اداره، با
+            انتخاب شهر، ارسال نامه انتقال یا اجاره عرصه و اعلام زمان ترجیحی، درخواست خود را ثبت کنید. <strong>تاریخ و
+              ساعت نهایی پس از تایید، از طریق پیام‌رسان بله به شما اعلام می‌شود.</strong></p>
+          <form id="notaryForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="ntCity">شهر دفترخانه *</label>
+              <select id="ntCity" required>
+                <option value="">— انتخاب شهر —</option>
+                <option value="بابلسر">بابلسر</option>
+                <option value="فریدونکنار">فریدونکنار</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ntDocType">نوع نامه *</label>
+              <select id="ntDocType" required>
+                <option value="انتقال">نامه انتقال</option>
+                <option value="اجاره عرصه">نامه اجاره عرصه</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ntOfficeNo">شماره دفترخانه *</label>
+              <input type="text" id="ntOfficeNo" placeholder="مثال: 123" required />
+            </div>
+            <div class="field">
+              <label for="ntFullName">نام و نام خانوادگی متقاضی *</label>
+              <input type="text" id="ntFullName" placeholder="مثال: علی رضایی" required />
+            </div>
+            <div class="field">
+              <label for="ntNationalId">کد ملی (۱۰ رقم) *</label>
+              <input type="text" id="ntNationalId" inputmode="numeric" maxlength="10" dir="ltr" placeholder="0010350829"
+                required />
+            </div>
+            <div class="field">
+              <label for="ntPhone">شماره تماس فعال *</label>
+              <input type="tel" id="ntPhone" inputmode="tel" maxlength="11" dir="ltr" placeholder="09111234567"
+                required />
+            </div>
+            <div class="field full">
+              <label for="ntNote">توضیح تکمیلی (اختیاری)</label>
+              <input type="text" id="ntNote" placeholder="مثال: ترجیحاً ابتدای صبح..." />
+            </div>
+            <div class="field full">
+              <label for="ntLetterFile">بارگذاری تصویر یا PDF نامه انتقال / اجاره عرصه *</label>
+              <input type="file" id="ntLetterFile" accept=".pdf,.jpg,.jpeg,.png,.webp" required />
+            </div>
+            <div class="field full" style="background:#f8fafc; border:1px solid var(--border); border-radius:12px; padding:14px;">
+              <div id="ntRuleNote" class="alert alert-info hidden" style="margin:0 0 10px;"></div>
+              <div id="ntDaysArea">
+                <label style="display:block; margin-bottom:6px; font-weight:700; color:var(--primary);">انتخاب روز ترجیحی *</label>
+                <div class="chips" id="ntDaysList">
+                  <span style="font-size:0.86rem; color:var(--text-muted);">ابتدا «شهر دفترخانه» (بابلسر یا فریدونکنار) را از بالا انتخاب کنید تا روزهای پیشنهادی نمایش داده شوند.</span>
+                </div>
+              </div>
+              <div id="ntSlotsArea" style="margin-top:14px;">
+                <label style="display:block; margin-bottom:6px; font-weight:700; color:var(--primary);">انتخاب ساعت ترجیحی *</label>
+                <div class="slots-grid" id="ntSlotsList">
+                  <span style="font-size:0.86rem; color:var(--text-muted); grid-column:1/-1;">پس از انتخاب روز، ساعت‌های پیشنهادی نمایش داده می‌شوند.</span>
+                </div>
+              </div>
+            </div>
+            <div class="field full">
+              <label class="check-row" style="margin-bottom:0;">
+                <input type="checkbox" id="ntReadyConfirm" required />
+                <span><strong>تایید می‌کنم نامه انتقال/اجاره عرصه به دفترخانه ارائه، استعلامات مربوطه اخذ و سند آماده امضا است. *</strong></span>
+              </label>
+            </div>
+            <div class="field full">
+              <div class="alert alert-info" style="margin:0;">پس از ثبت درخواست، تاریخ و ساعت نهایی توسط اداره تایید و
+                <strong>از طریق پیام‌رسان بله به شما اعلام می‌شود</strong>.
+              </div>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-accent" id="btnNtSubmit">ثبت درخواست وقت دفترخانه</button>
+            </div>
+          </form>
+          <div id="ntReceipt" class="hidden" style="margin-top:20px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ۴. پورتال پیگیری پرونده ==================== -->
+      <section class="view" id="view-track">
+        <div class="section-head">
+          <div>
+            <h2>پورتال پیگیری آنلاین پرونده</h2>
+            <p>برای مشاهده وضعیت لحظه‌ای، یادداشت کارشناس و تاریخ پیگیری بعدی، کد ملی و کد رهگیری را وارد کنید.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="trackForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="trackNationalId">کد ملی</label>
+              <input type="text" id="trackNationalId" inputmode="numeric" maxlength="10" placeholder="0010350829"
+                dir="ltr" required />
+            </div>
+            <div class="field">
+              <label for="trackRequestId">کد رهگیری پرونده</label>
+              <input type="text" id="trackRequestId" placeholder="مثال: ED-1405-1001" dir="ltr" required />
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-primary" id="btnTrackSubmit">جست‌وجو و نمایش وضعیت</button>
+            </div>
+          </form>
+
+          <div id="trackResultContainer" class="hidden"
+            style="margin-top:24px; border-top:1px solid var(--border); padding-top:22px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== ۵. سامانه بازخورد ==================== -->
+      <section class="view" id="view-feedback">
+        <div class="section-head">
+          <div>
+            <h2>سامانه پیشنهادها، انتقادها و شکایات</h2>
+            <p>صدای شما مستقیماً در بهبود کیفیت خدمات اداره راه و شهرسازی بابلسر و فریدونکنار اثرگذار است.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-nav="civic" style="border-color:#15803d; color:#166534;">🌱 صیانت از اراضی و ساخت‌وساز ←</button>
+        </div>
+
+        <div class="card">
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab is-active" id="tabFbNew">ثبت پیام جدید</button>
+            <button type="button" class="sub-tab" id="tabFbTrack">پیگیری پاسخ پیام</button>
+          </div>
+
+          <div id="fbNewPanel">
+            <form id="feedbackForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="fbType">نوع پیام</label>
+                <select id="fbType">
+                  <option value="پیشنهاد">پیشنهاد</option>
+                  <option value="انتقاد">انتقاد</option>
+                  <option value="شکایت">شکایت</option>
+                  <option value="تشکر">تشکر و قدردانی</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fbRelatedService">خدمت یا واحد مرتبط (اختیاری)</label>
+                <select id="fbRelatedService">
+                  <option value="">— عمومی / نامشخص —</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label class="check-row" style="margin-bottom:0;" id="fbAnonRow">
+                  <input type="checkbox" id="fbIsAnonymous" />
+                  <span><strong>ثبت پیام به‌صورت کاملاً ناشناس</strong> (نام و شماره تماس ثبت نخواهد شد)</span>
+                </label>
+              </div>
+              <div class="field" id="fbNameField">
+                <label for="fbSenderName">نام و نام خانوادگی (اختیاری)</label>
+                <input type="text" id="fbSenderName" placeholder="مثال: سارا محمدی" />
+              </div>
+              <div class="field" id="fbContactField">
+                <label for="fbSenderContact">شماره تماس جهت پاسخگویی (اختیاری)</label>
+                <input type="tel" id="fbSenderContact" placeholder="09111234567" dir="ltr" />
+              </div>
+              <div class="field full">
+                <label for="fbRelatedRequest">کد رهگیری پرونده مرتبط (اختیاری)</label>
+                <input type="text" id="fbRelatedRequest" placeholder="مثال: ED-1405-1001" dir="ltr" />
+              </div>
+              <div class="field full">
+                <label for="fbMessage">متن پیام *</label>
+                <textarea id="fbMessage" rows="4" placeholder="شرح پیشنهاد، انتقاد یا شکایت خود را بنویسید..."
+                  required></textarea>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-accent" id="btnFbSubmit">ارسال پیام و دریافت کد پیگیری</button>
+              </div>
+            </form>
+            <div id="fbReceiptContainer" class="hidden"></div>
+          </div>
+
+          <div id="fbTrackPanel" class="hidden">
+            <form id="fbTrackForm" class="form-grid" novalidate>
+              <div class="field full">
+                <label for="fbTrackCode">کد پیگیری بازخورد</label>
+                <input type="text" id="fbTrackCode" placeholder="مثال: FB-1405-4812" dir="ltr" required />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary" id="btnFbTrackSubmit">مشاهده وضعیت رسیدگی</button>
+              </div>
+            </form>
+            <div id="fbTrackResult" class="hidden" style="margin-top:18px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ۶. دستیار هوشمند راهنمای مراجعه‌کنندگان ==================== -->
+      <section class="view" id="view-ai">
+        <div class="section-head">
+          <div>
+            <h2>دستیار هوشمند راهنمای مراجعه‌کنندگان</h2>
+            <p>پاسخ سریع و مستند به سوالات شما درباره قوانین، شرایط، مدارک مورد نیاز و پیگیری روند پرونده (نهضت ملی، جوانی جمعیت، معاملات ثانویه، اراضی و اخذ سند).</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" id="aiQuickChips">
+            <button type="button" class="chip" data-aiq="مدارک و شرایط نهضت ملی مسکن چیست؟">مدارک نهضت ملی مسکن</button>
+            <button type="button" class="chip" data-aiq="شرایط قانون جوانی جمعیت برای دریافت زمین چیست؟">قانون جوانی
+              جمعیت</button>
+            <button type="button" class="chip" data-aiq="مراحل معاملات ثانویه و قراردادهای واگذاری چیست؟">معاملات ثانویه
+              مسکن</button>
+            <button type="button" class="chip" data-aiq="شرایط اخذ سند و تعیین تکلیف اراضی تصرفی چیست؟">اراضی تصرفی و
+              اخذ سند</button>
+            <button type="button" class="chip" data-aiq="چگونه روند رسیدگی به پرونده و درخواست خود را پیگیری کنم؟">پیگیری روند
+              پرونده</button>
+          </div>
+
+          <form id="aiGuideForm" class="form-grid" novalidate>
+            <div class="field full">
+              <label for="aiQuestionInput">سوال خود را بنویسید:</label>
+              <textarea id="aiQuestionInput" rows="3" maxlength="400"
+                placeholder="مثال: برای معاملات ثانویه مسکن یا قانون جوانی جمعیت چه مدارکی لازم است؟"
+                required></textarea>
+            </div>
+            <div class="field full" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="submit" class="btn btn-primary" id="btnAiAsk">دریافت پاسخ راهنما</button>
+              <span style="font-size:0.8rem; color:var(--text-muted);">این دستیار <strong>صرفاً برای راهنمایی مراحل،
+                  مدارک و قوانین عمومی</strong> است و هیچ‌گونه اطلاعات پرونده یا داده شخصی/اداری ارائه نمی‌کند.</span>
+            </div>
+          </form>
+
+          <div id="aiAnswerBox" class="hidden"
+            style="margin-top:20px; border-top:1px solid var(--border); padding-top:18px;">
+            <div
+              style="background:#f8fafc; border:1px solid var(--border); border-right:4px solid var(--primary); border-radius:12px; padding:16px; line-height:1.9; white-space:pre-line;"
+              id="aiAnswerText"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="button" class="btn btn-accent" data-nav="track">پیگیری روند پرونده</button>
+              <button type="button" class="btn btn-outline" data-nav="intake">ثبت درخواست جدید</button>
+              <button type="button" class="btn btn-outline" data-nav="rules">مشاهده قوانین و چک‌لیست کامل</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ۷. مشارکت مردمی در صیانت از اراضی و ساخت‌وساز ایمن (ناشناس) ==================== -->
+      <section class="view" id="view-civic">
+        <div class="section-head">
+          <div>
+            <h2>صیانت از اراضی عمومی و ساخت‌وساز ایمن</h2>
+            <p>با همراهی شما از اموال عمومی و کیفیت ساخت‌وساز در بابلسر و فریدونکنار محافظت می‌کنیم. این بخش کاملاً <strong>ناشناس</strong> است و نیازی به نام، کد ملی یا شماره تماس ندارد.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab is-active" id="tabCivicNew">ثبت مورد (ناشناس)</button>
+            <button type="button" class="sub-tab" id="tabCivicTrack">پیگیری وضعیت با کد</button>
+          </div>
+
+          <div id="civicNewPanel">
+            <form id="civicForm" class="form-grid" novalidate>
+              <div class="field">
+                <label for="cvCategory">موضوع *</label>
+                <select id="cvCategory">
+                  <option value="مورد مرتبط با اراضی دولتی / عمومی">مورد مرتبط با اراضی دولتی / عمومی</option>
+                  <option value="مورد مرتبط با ایمنی یا ضوابط ساخت‌وساز">مورد مرتبط با ایمنی یا ضوابط ساخت‌وساز</option>
+                  <option value="ساخت‌وساز بدون تابلو / نیازمند بررسی کارشناسی">ساخت‌وساز بدون تابلو / نیازمند بررسی کارشناسی</option>
+                  <option value="سایر موارد مرتبط با اموال عمومی">سایر موارد مرتبط با اموال عمومی</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cvCity">محدوده / شهر</label>
+                <select id="cvCity">
+                  <option value="بابلسر">بابلسر</option>
+                  <option value="فریدونکنار">فریدونکنار</option>
+                  <option value="نامشخص">نامشخص / سایر</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="cvAddress">نشانی تقریبی یا نام منطقه / روستا</label>
+                <input type="text" id="cvAddress" maxlength="300" placeholder="مثال: خیابان، کوچه، نام روستا یا نشانه نزدیک..." />
+              </div>
+              <div class="field full">
+                <label>موقعیت مکانی روی نقشه (اختیاری — توصیه‌شده)</label>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                  <button type="button" class="btn btn-outline" id="btnCvGps">📍 ثبت خودکار موقعیت فعلی (GPS)</button>
+                  <button type="button" class="btn btn-outline hidden" id="btnCvGpsClear" style="color:var(--danger);">حذف موقعیت</button>
+                  <span id="cvGpsStatus" style="font-size:0.86rem; color:var(--text-muted);">هنوز موقعیتی ثبت نشده است.</span>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="cvPhotos">ارسال تصویر (اختیاری — ۱ تا ۳ تصویر JPG/PNG/WEBP، هر فایل حداکثر ۵ مگابایت)</label>
+                <input type="file" id="cvPhotos" accept=".jpg,.jpeg,.png,.webp,.heic,image/*" multiple />
+                <div id="cvPhotoInfo" style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;"></div>
+              </div>
+              <div class="field full">
+                <label for="cvDesc">توضیح کوتاه (اختیاری)</label>
+                <textarea id="cvDesc" rows="3" maxlength="1200" placeholder="مشاهدات خود را کوتاه و شفاف بنویسید..."></textarea>
+              </div>
+              <div class="field full">
+                <div class="alert alert-info" style="margin:0 0 10px;">
+                  حریم خصوصی شما کامل حفظ می‌شود: هیچ نام، کد ملی، شماره تماس یا شناسه دستگاهی ثبت نمی‌گردد و تصاویر صرفاً برای بررسی کارشناسی واحد مربوطه نگهداری می‌شوند.
+                </div>
+                <button type="submit" class="btn btn-primary" id="btnCvSubmit" style="background:#166534;">ثبت ناشناس و دریافت کد پیگیری</button>
+              </div>
+            </form>
+            <div id="cvReceiptBox" class="hidden" style="margin-top:18px;"></div>
+          </div>
+
+          <div id="civicTrackPanel" class="hidden">
+            <form id="civicTrackForm" class="form-grid" novalidate>
+              <div class="field full">
+                <label for="cvTrackCode">کد پیگیری ناشناس</label>
+                <input type="text" id="cvTrackCode" dir="ltr" placeholder="مثال: PR-1405-1001" required />
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-primary" style="background:#166534;">مشاهده وضعیت بررسی</button>
+              </div>
+            </form>
+            <div id="cvTrackResult" class="hidden" style="margin-top:18px;"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerOfficeName">اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار</strong>
+        <div style="opacity:0.8; margin-top:3px;" id="footerHours">ساعات کاری: شنبه تا چهارشنبه، ۰۸:۰۰ تا ۱۳:۰۰ | پذیرش
+          حضوری: ۰۸:۰۰ تا ۱۲:۰۰</div>
+      </div>
+      <div style="opacity:0.8;">تمامی حقوق برای اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار محفوظ است.</div>
+    </div>
+  </footer>
+
+  <!-- Modal نمایش متن کامل خبر / اطلاعیه -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+        <h3 id="modalTitle" style="margin:0; color:var(--primary);"></h3>
+        <button type="button" class="btn btn-outline" id="modalCloseBtn" style="padding:5px 12px;">بستن</button>
+      </div>
+      <div id="modalMeta" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;"></div>
+      <div id="modalBody" style="line-height:1.9; white-space:pre-line;"></div>
+    </div>
+  </div>
+
+  <!-- Modal درخواست تماس راهنما (ساده برای سالمندان و افراد نیازمند کمک) -->
+  <div class="modal-backdrop" id="callbackModal">
+    <div class="modal-card" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px;">
+        <h3 style="margin:0; color:var(--primary);">درخواست تماس راهنما</h3>
+        <button type="button" class="btn btn-outline" id="callbackCloseBtn" style="padding:5px 12px;">بستن</button>
+      </div>
+      <p style="margin:0 0 14px; font-size:0.9rem; color:var(--text-muted);">
+        شماره موبایل یا تلفن خود را بنویسید. همکاران دفتر در ساعات کاری (شنبه تا چهارشنبه ۰۸:۰۰ تا ۱۳:۰۰) با شما تماس می‌گیرند و راهنمایی لازم را انجام می‌دهند.
+      </p>
+      <form id="callbackForm" class="form-grid" novalidate>
+        <div class="field full">
+          <label for="cbPhone">شماره تماس (موبایل یا ثابت) *</label>
+          <input type="tel" id="cbPhone" inputmode="tel" maxlength="11" placeholder="09111234567" dir="ltr" required />
+        </div>
+        <div class="field full">
+          <label for="cbName">نام و نام خانوادگی (اختیاری)</label>
+          <input type="text" id="cbName" placeholder="در صورت تمایل بنویسید" />
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-primary" id="btnCbSubmit" style="width:100%;">ثبت درخواست تماس</button>
+        </div>
+      </form>
+      <div id="cbResultBox" class="hidden" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js?v=38"></script>
+  <script src="jalali.js?v=38"></script>
+  <script src="api.js?v=38"></script>
+  <script src="app.js?v=38"></script>
+</body>
+
+</html>

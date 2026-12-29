@@ -287,26 +287,62 @@
   function renderRulesCategories() {
     const publicServices = getPublicApplicantServices();
     const active = state.activeCategory === 'همه' ? 'همه موضوعات' : state.activeCategory;
-    const hCnt = publicServices.filter((s) => getServiceGroup(s) === 'مسکن').length;
-    const lCnt = publicServices.filter((s) => getServiceGroup(s) === 'املاک').length;
+    const housing = publicServices.filter((s) => getServiceGroup(s) === 'مسکن');
+    const land = publicServices.filter((s) => getServiceGroup(s) === 'املاک');
+    const other = publicServices.filter((s) => getServiceGroup(s) !== 'مسکن' && getServiceGroup(s) !== 'املاک');
+
+    const activeSrvObj = publicServices.find((s) => s.service_id === active);
+    const activeGroup = active.startsWith('GROUP:')
+      ? active.slice(6)
+      : (activeSrvObj ? getServiceGroup(activeSrvObj) : 'ALL');
 
     const topChips = [
-      { key: 'همه موضوعات', label: 'همه موضوعات' },
-      { key: 'GROUP:مسکن', label: '🏠 بخش مسکن' },
-      { key: 'GROUP:املاک', label: '🗺 بخش املاک' },
+      { key: 'همه موضوعات', label: 'همه موضوعات', isAct: active === 'همه موضوعات' },
+      { key: 'GROUP:مسکن', label: '🏠 بخش مسکن', isAct: active === 'GROUP:مسکن' || activeGroup === 'مسکن' },
+      { key: 'GROUP:املاک', label: '🗺 بخش املاک', isAct: active === 'GROUP:املاک' || activeGroup === 'املاک' },
     ];
-    const subServices = active.startsWith('GROUP:')
-      ? publicServices.filter((s) => getServiceGroup(s) === active.slice(6))
-      : publicServices;
 
-    $('rulesCategories').innerHTML =
-      topChips.map((c) => `<button type="button" class="chip ${active === c.key ? 'is-active' : ''}" data-cat="${escapeHtml(c.key)}" style="font-weight:700;">${escapeHtml(c.label)}</button>`).join('') +
-      subServices.map((srv) => {
-        const shortLabel = (srv.service_name || srv.service_id).split('(')[0].trim();
-        return `<button type="button" class="chip ${active === srv.service_id ? 'is-active' : ''}" data-cat="${escapeHtml(srv.service_id)}">${escapeHtml(shortLabel)}</button>`;
-      }).join('');
+    const subChipBtn = (srv) => {
+      const label = srv.service_name || srv.service_id;
+      return `<button type="button" class="chip ${active === srv.service_id ? 'is-active' : ''}" data-cat="${escapeHtml(srv.service_id)}" style="font-size:0.84rem; padding:6px 12px;">${escapeHtml(label)}</button>`;
+    };
 
-    $('rulesCategories').querySelectorAll('.chip').forEach((chip) => {
+    const subRowHtml = (title, accent, bg, border, list) => !list.length ? '' : `
+      <div style="display:flex; align-items:flex-start; gap:8px; flex-wrap:wrap; background:${bg}; border:1px solid ${border}; border-right:3px solid ${accent}; border-radius:10px; padding:8px 10px;">
+        <span style="font-size:0.82rem; font-weight:800; color:${accent}; min-width:86px; padding-top:6px; flex-shrink:0;">${title}</span>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; flex:1; min-width:180px;">
+          ${list.map(subChipBtn).join('')}
+        </div>
+      </div>
+    `;
+
+    const showAll = active === 'همه موضوعات';
+    const subRows = showAll
+      ? subRowHtml('🏠 مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing) +
+        subRowHtml('🗺 املاک', '#15803d', '#f0fdf4', '#bbf7d0', land) +
+        subRowHtml('📌 سایر', '#475569', '#f8fafc', '#e2e8f0', other)
+      : (activeGroup === 'مسکن'
+        ? subRowHtml('🏠 زیرمجموعه مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing)
+        : (activeGroup === 'املاک'
+          ? subRowHtml('🗺 زیرمجموعه املاک', '#15803d', '#f0fdf4', '#bbf7d0', land)
+          : subRowHtml('📌 سایر', '#475569', '#f8fafc', '#e2e8f0', other)));
+
+    const el = $('rulesCategories');
+    el.style.display = 'flex';
+    el.style.flexDirection = 'column';
+    el.style.alignItems = 'stretch';
+    el.style.gap = '8px';
+    el.style.width = '100%';
+    el.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        ${topChips.map((c) => `<button type="button" class="chip ${c.isAct ? 'is-active' : ''}" data-cat="${escapeHtml(c.key)}" style="font-weight:800; font-size:0.9rem; padding:8px 16px;">${escapeHtml(c.label)}</button>`).join('')}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px;">
+        ${subRows}
+      </div>
+    `;
+
+    el.querySelectorAll('.chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         state.activeCategory = chip.dataset.cat;
         renderRulesCategories();

@@ -270,20 +270,41 @@
     return state.services.filter((s) => s.allow_intake !== false && s.category !== 'امورات جاری');
   }
 
+  function getServiceGroup(s) {
+    if (s && (s.service_group === 'مسکن' || s.service_group === 'املاک' || s.service_group === 'سایر')) {
+      return s.service_group;
+    }
+    const sid = String((s && s.service_id) || '').trim().toUpperCase();
+    const sname = String((s && s.service_name) || '');
+    if (['SRV-01', 'SRV-02', 'SRV-03', 'SRV-12'].includes(sid)) return 'مسکن';
+    if (['SRV-04', 'SRV-05', 'SRV-13'].includes(sid)) return 'املاک';
+    if (sid === 'SRV-OTHER') return 'سایر';
+    if (/نهضت|جوانی|مسکن مهر|معاملات ثانویه|سابقه مسکن/.test(sname)) return 'مسکن';
+    if (/املاک|تصرف|عرصه|اخذ سند|نقشه‌برداری|قراردادهای واگذاری|الحاق/.test(sname)) return 'املاک';
+    return 'سایر';
+  }
+
   function renderRulesCategories() {
     const publicServices = getPublicApplicantServices();
-    const cats = ['همه موضوعات', ...publicServices.map((s) => s.service_id)];
     const active = state.activeCategory === 'همه' ? 'همه موضوعات' : state.activeCategory;
-    $('rulesCategories').innerHTML = cats
-      .map((id) => {
-        if (id === 'همه موضوعات') {
-          return `<button type="button" class="chip ${active === id ? 'is-active' : ''}" data-cat="همه موضوعات">همه موضوعات</button>`;
-        }
-        const srv = publicServices.find((x) => x.service_id === id);
-        const shortLabel = (srv?.service_name || id).split('(')[0].trim();
-        return `<button type="button" class="chip ${active === id ? 'is-active' : ''}" data-cat="${escapeHtml(id)}">${escapeHtml(shortLabel)}</button>`;
-      })
-      .join('');
+    const hCnt = publicServices.filter((s) => getServiceGroup(s) === 'مسکن').length;
+    const lCnt = publicServices.filter((s) => getServiceGroup(s) === 'املاک').length;
+
+    const topChips = [
+      { key: 'همه موضوعات', label: 'همه موضوعات' },
+      { key: 'GROUP:مسکن', label: `🏠 بخش مسکن (${J.toFaDigits(hCnt)})` },
+      { key: 'GROUP:املاک', label: `🗺 بخش املاک (${J.toFaDigits(lCnt)})` },
+    ];
+    const subServices = active.startsWith('GROUP:')
+      ? publicServices.filter((s) => getServiceGroup(s) === active.slice(6))
+      : publicServices;
+
+    $('rulesCategories').innerHTML =
+      topChips.map((c) => `<button type="button" class="chip ${active === c.key ? 'is-active' : ''}" data-cat="${escapeHtml(c.key)}" style="font-weight:700;">${escapeHtml(c.label)}</button>`).join('') +
+      subServices.map((srv) => {
+        const shortLabel = (srv.service_name || srv.service_id).split('(')[0].trim();
+        return `<button type="button" class="chip ${active === srv.service_id ? 'is-active' : ''}" data-cat="${escapeHtml(srv.service_id)}">${escapeHtml(shortLabel)}</button>`;
+      }).join('');
 
     $('rulesCategories').querySelectorAll('.chip').forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -294,14 +315,59 @@
     });
   }
 
+  function renderRuleCardHtml(s) {
+    const grp = getServiceGroup(s);
+    const grpBadge = grp === 'مسکن'
+      ? '<span class="badge" style="background:#e0f2fe; color:#0369a1;">🏠 بخش مسکن</span>'
+      : grp === 'املاک'
+        ? '<span class="badge" style="background:#dcfce7; color:#15803d;">🗺 بخش املاک</span>'
+        : '<span class="badge" style="background:#f1f5f9; color:#475569;">سایر موارد</span>';
+    return `
+      <div class="card">
+        <div class="rule-card-head">
+          <div>
+            <div style="margin-bottom:6px;">${grpBadge}</div>
+            <h3>${escapeHtml(s.service_name)}</h3>
+            <p>${escapeHtml(s.short_description)}</p>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <span class="badge badge-accent">زمان رسیدگی: حدود ${J.toFaDigits(s.sla_hours)} ساعت کاری</span>
+              <span class="badge ${s.requires_in_person ? 'badge-info' : 'badge-success'}">${s.requires_in_person ? `امکان مراجعه حضوری (حدود ${J.toFaDigits(s.estimated_duration_min)} دقیقه؛ هماهنگی زمان برای کاهش معطلی)` : 'قابل انجام به‌صورت غیرحضوری'}</span>
+            </div>
+            <button type="button" class="btn btn-primary" data-start-service="${escapeHtml(s.service_id)}">شروع ثبت درخواست ←</button>
+          </div>
+        </div>
+        <div class="rule-cols">
+          <div class="rule-box">
+            <h4>شرایط و نکات مهم</h4>
+            <ul class="clean-list">
+              ${(s.rules || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('') || '<li>مورد خاصی ثبت نشده است.</li>'}
+            </ul>
+          </div>
+          <div class="rule-box">
+            <h4>مدارک مورد نیاز</h4>
+            <ul class="clean-list">
+              ${(s.required_docs || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('') || '<li>مدرک الزامی ثبت نشده است.</li>'}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderRulesList() {
     const q = J.toEnDigits($('rulesSearch').value || '').trim().toLowerCase();
     const active = state.activeCategory === 'همه' ? 'همه موضوعات' : state.activeCategory;
     const filtered = getPublicApplicantServices().filter((s) => {
-      const catOk = active === 'همه موضوعات' || s.service_id === active || s.category === active;
+      const grp = getServiceGroup(s);
+      const catOk = active === 'همه موضوعات'
+        || (active.startsWith('GROUP:') && grp === active.slice(6))
+        || s.service_id === active
+        || s.category === active;
       if (!catOk) return false;
       if (!q) return true;
-      const hay = [s.service_name, s.short_description, ...(s.rules || []), ...(s.required_docs || [])].join(' ').toLowerCase();
+      const hay = [s.service_name, grp, s.short_description, ...(s.rules || []), ...(s.required_docs || [])].join(' ').toLowerCase();
       return hay.includes(q);
     });
 
@@ -311,39 +377,18 @@
       return;
     }
 
-    container.innerHTML = filtered
-      .map((s) => `
-        <div class="card">
-          <div class="rule-card-head">
-            <div>
-              <h3>${escapeHtml(s.service_name)}</h3>
-              <p>${escapeHtml(s.short_description)}</p>
-            </div>
-            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <span class="badge badge-accent">زمان رسیدگی: حدود ${J.toFaDigits(s.sla_hours)} ساعت کاری</span>
-                <span class="badge ${s.requires_in_person ? 'badge-info' : 'badge-success'}">${s.requires_in_person ? `امکان مراجعه حضوری (حدود ${J.toFaDigits(s.estimated_duration_min)} دقیقه؛ هماهنگی زمان برای کاهش معطلی)` : 'قابل انجام به‌صورت غیرحضوری'}</span>
-              </div>
-              <button type="button" class="btn btn-primary" data-start-service="${escapeHtml(s.service_id)}">شروع ثبت درخواست ←</button>
-            </div>
-          </div>
-          <div class="rule-cols">
-            <div class="rule-box">
-              <h4>شرایط و نکات مهم</h4>
-              <ul class="clean-list">
-                ${(s.rules || []).map((r) => `<li>${escapeHtml(r)}</li>`).join('') || '<li>مورد خاصی ثبت نشده است.</li>'}
-              </ul>
-            </div>
-            <div class="rule-box">
-              <h4>مدارک مورد نیاز</h4>
-              <ul class="clean-list">
-                ${(s.required_docs || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('') || '<li>مدرک الزامی ثبت نشده است.</li>'}
-              </ul>
-            </div>
-          </div>
-        </div>
-      `)
-      .join('');
+    const housing = filtered.filter((s) => getServiceGroup(s) === 'مسکن');
+    const land = filtered.filter((s) => getServiceGroup(s) === 'املاک');
+    const other = filtered.filter((s) => getServiceGroup(s) !== 'مسکن' && getServiceGroup(s) !== 'املاک');
+    const sectionHtml = (title, color, list) => !list.length ? '' : `
+      <div style="margin:14px 0 8px; padding:8px 14px; border-right:4px solid ${color}; background:#f8fafc; border-radius:8px; font-weight:800; color:var(--text);">${title} (${J.toFaDigits(list.length)} خدمت)</div>
+      ${list.map(renderRuleCardHtml).join('')}
+    `;
+
+    container.innerHTML =
+      sectionHtml('🏠 خدمات بخش مسکن', '#0369a1', housing) +
+      sectionHtml('🗺 خدمات بخش املاک', '#15803d', land) +
+      sectionHtml('📌 سایر درخواست‌ها', '#64748b', other);
 
     container.querySelectorAll('[data-start-service]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -459,10 +504,14 @@
   function populateServiceSelects() {
     // ثبت درخواست فقط شامل امورات متقاضی محور (+ گزینه «سایر درخواست‌ها») در یک منوی کشویی واحد است
     const intakeItems = state.services.filter((s) => s.allow_intake !== false && s.category !== 'امورات جاری');
-    const intakeOpts = intakeItems
-      .map((s) => `<option value="${escapeHtml(s.service_id)}">${escapeHtml(s.service_name)}</option>`)
-      .join('');
-    $('intakeServiceSelect').innerHTML = `<option value="">— یک موضوع را انتخاب کنید —</option>${intakeOpts}`;
+    const renderGroupOpt = (label, list) => !list.length ? '' : `<optgroup label="${label}">${list.map((s) => `<option value="${escapeHtml(s.service_id)}">${escapeHtml(s.service_name)}</option>`).join('')}</optgroup>`;
+    const hItems = intakeItems.filter((s) => getServiceGroup(s) === 'مسکن');
+    const lItems = intakeItems.filter((s) => getServiceGroup(s) === 'املاک');
+    const oItems = intakeItems.filter((s) => getServiceGroup(s) !== 'مسکن' && getServiceGroup(s) !== 'املاک');
+    $('intakeServiceSelect').innerHTML = `<option value="">— یک موضوع را انتخاب کنید —</option>` +
+      renderGroupOpt('🏠 بخش مسکن', hItems) +
+      renderGroupOpt('🗺 بخش املاک', lItems) +
+      renderGroupOpt('📌 سایر موارد', oItems);
 
     const allOpts = state.services
       .map((s) => `<option value="${escapeHtml(s.service_id)}">${escapeHtml(s.service_name)} (${escapeHtml(s.category)})</option>`)

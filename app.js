@@ -296,55 +296,82 @@
       ? active.slice(6)
       : (activeSrvObj ? getServiceGroup(activeSrvObj) : 'ALL');
 
-    const topChips = [
-      { key: 'همه موضوعات', label: 'همه موضوعات', isAct: active === 'همه موضوعات' },
-      { key: 'GROUP:مسکن', label: '🏠 بخش مسکن', isAct: active === 'GROUP:مسکن' || activeGroup === 'مسکن' },
-      { key: 'GROUP:املاک', label: '🗺 بخش املاک', isAct: active === 'GROUP:املاک' || activeGroup === 'املاک' },
+    const topTabs = [
+      { key: 'همه موضوعات', label: 'همه موضوعات', isAct: active === 'همه موضوعات', accent: '#1e3a5f' },
+      { key: 'GROUP:مسکن', label: '🏠 بخش مسکن', isAct: active === 'GROUP:مسکن' || activeGroup === 'مسکن', accent: '#0369a1' },
+      { key: 'GROUP:املاک', label: '🗺 بخش املاک', isAct: active === 'GROUP:املاک' || activeGroup === 'املاک', accent: '#15803d' },
     ];
 
-    const subChipBtn = (srv) => {
+    const mainTabBtn = (t) => `
+      <button type="button" data-cat="${escapeHtml(t.key)}" class="rules-main-tab" style="
+        appearance:none; cursor:pointer; font-family:inherit;
+        padding:10px 18px; border-radius:10px 10px 2px 2px;
+        font-size:0.93rem; font-weight:800; line-height:1.3;
+        border:1.5px solid ${t.isAct ? t.accent : '#cbd5e1'};
+        border-bottom:3px solid ${t.isAct ? t.accent : '#cbd5e1'};
+        background:${t.isAct ? t.accent : '#f8fafc'};
+        color:${t.isAct ? '#ffffff' : '#334155'};
+        box-shadow:${t.isAct ? '0 3px 10px rgba(15,23,42,0.14)' : 'none'};
+        transition:all 0.15s ease;
+      ">${escapeHtml(t.label)}</button>
+    `;
+
+    const subChipBtn = (srv, accent) => {
       const label = srv.service_name || srv.service_id;
-      return `<button type="button" class="chip ${active === srv.service_id ? 'is-active' : ''}" data-cat="${escapeHtml(srv.service_id)}" style="font-size:0.84rem; padding:6px 12px;">${escapeHtml(label)}</button>`;
+      const isAct = active === srv.service_id;
+      return `
+        <button type="button" data-cat="${escapeHtml(srv.service_id)}" class="rules-sub-item" style="
+          appearance:none; cursor:pointer; font-family:inherit;
+          padding:5px 12px; border-radius:999px;
+          font-size:0.81rem; font-weight:${isAct ? '700' : '500'}; line-height:1.4;
+          border:1px solid ${isAct ? accent : '#cbd5e1'};
+          background:${isAct ? accent : '#ffffff'};
+          color:${isAct ? '#ffffff' : '#334155'};
+          transition:all 0.15s ease;
+        ">↳ ${escapeHtml(label)}</button>
+      `;
     };
 
-    const subRowHtml = (title, accent, bg, border, list) => !list.length ? '' : `
-      <div style="display:flex; align-items:flex-start; gap:8px; flex-wrap:wrap; background:${bg}; border:1px solid ${border}; border-right:3px solid ${accent}; border-radius:10px; padding:8px 10px;">
-        <span style="font-size:0.82rem; font-weight:800; color:${accent}; min-width:86px; padding-top:6px; flex-shrink:0;">${title}</span>
-        <div style="display:flex; flex-wrap:wrap; gap:6px; flex:1; min-width:180px;">
-          ${list.map(subChipBtn).join('')}
+    const subSectionHtml = (title, accent, bg, border, list) => !list.length ? '' : `
+      <div style="display:flex; flex-direction:column; gap:8px; background:${bg}; border:1px solid ${border}; border-top:3px solid ${accent}; border-radius:8px; padding:10px 12px;">
+        <div style="font-size:0.87rem; font-weight:800; color:${accent}; border-bottom:1px solid ${border}; padding-bottom:6px;">
+          ${title}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; padding-right:4px;">
+          ${list.map((srv) => subChipBtn(srv, accent)).join('')}
         </div>
       </div>
     `;
 
     const showAll = active === 'همه موضوعات';
     const subRows = showAll
-      ? subRowHtml('🏠 مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing) +
-        subRowHtml('🗺 املاک', '#15803d', '#f0fdf4', '#bbf7d0', land) +
-        subRowHtml('📌 سایر', '#475569', '#f8fafc', '#e2e8f0', other)
+      ? subSectionHtml('🏠 زیرمجموعه‌های بخش مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing) +
+        subSectionHtml('🗺 زیرمجموعه‌های بخش املاک', '#15803d', '#f0fdf4', '#bbf7d0', land) +
+        subSectionHtml('📌 سایر موارد', '#475569', '#f8fafc', '#e2e8f0', other)
       : (activeGroup === 'مسکن'
-        ? subRowHtml('🏠 زیرمجموعه مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing)
+        ? subSectionHtml('🏠 زیرمجموعه‌های بخش مسکن', '#0369a1', '#f0f9ff', '#bae6fd', housing)
         : (activeGroup === 'املاک'
-          ? subRowHtml('🗺 زیرمجموعه املاک', '#15803d', '#f0fdf4', '#bbf7d0', land)
-          : subRowHtml('📌 سایر', '#475569', '#f8fafc', '#e2e8f0', other)));
+          ? subSectionHtml('🗺 زیرمجموعه‌های بخش املاک', '#15803d', '#f0fdf4', '#bbf7d0', land)
+          : subSectionHtml('📌 سایر موارد', '#475569', '#f8fafc', '#e2e8f0', other)));
 
     const el = $('rulesCategories');
     el.style.display = 'flex';
     el.style.flexDirection = 'column';
     el.style.alignItems = 'stretch';
-    el.style.gap = '8px';
+    el.style.gap = '10px';
     el.style.width = '100%';
     el.innerHTML = `
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        ${topChips.map((c) => `<button type="button" class="chip ${c.isAct ? 'is-active' : ''}" data-cat="${escapeHtml(c.key)}" style="font-weight:800; font-size:0.9rem; padding:8px 16px;">${escapeHtml(c.label)}</button>`).join('')}
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
+        ${topTabs.map(mainTabBtn).join('')}
       </div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
+      <div style="display:flex; flex-direction:column; gap:8px;">
         ${subRows}
       </div>
     `;
 
-    el.querySelectorAll('.chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        state.activeCategory = chip.dataset.cat;
+    el.querySelectorAll('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeCategory = btn.dataset.cat;
         renderRulesCategories();
         renderRulesList();
       });

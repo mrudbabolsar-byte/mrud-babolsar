@@ -276,11 +276,11 @@
     }
     const sid = String((s && s.service_id) || '').trim().toUpperCase();
     const sname = String((s && s.service_name) || '');
-    if (['SRV-01', 'SRV-02', 'SRV-03', 'SRV-12'].includes(sid)) return 'مسکن';
-    if (['SRV-04', 'SRV-05', 'SRV-13'].includes(sid)) return 'املاک';
+    if (['SRV-01', 'SRV-02', 'SRV-03'].includes(sid)) return 'مسکن';
+    if (['SRV-04', 'SRV-05', 'SRV-12', 'SRV-13', 'SRV-14', 'SRV-15'].includes(sid)) return 'املاک';
     if (sid === 'SRV-OTHER') return 'سایر';
-    if (/نهضت|جوانی|مسکن مهر|معاملات ثانویه|سابقه مسکن/.test(sname)) return 'مسکن';
-    if (/املاک|تصرف|عرصه|اخذ سند|نقشه‌برداری|قراردادهای واگذاری|الحاق/.test(sname)) return 'املاک';
+    if (/نهضت|جوانی|معاملات ثانویه/.test(sname)) return 'مسکن';
+    if (/املاک|تصرف|عرصه|اخذ سند|صدور سند|سابقه|فرم ج|نقشه‌برداری|قراردادهای واگذاری|الحاق/.test(sname)) return 'املاک';
     return 'سایر';
   }
 

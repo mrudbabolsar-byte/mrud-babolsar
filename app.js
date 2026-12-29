@@ -292,8 +292,8 @@
 
     const topChips = [
       { key: 'همه موضوعات', label: 'همه موضوعات' },
-      { key: 'GROUP:مسکن', label: `🏠 بخش مسکن (${J.toFaDigits(hCnt)})` },
-      { key: 'GROUP:املاک', label: `🗺 بخش املاک (${J.toFaDigits(lCnt)})` },
+      { key: 'GROUP:مسکن', label: '🏠 بخش مسکن' },
+      { key: 'GROUP:املاک', label: '🗺 بخش املاک' },
     ];
     const subServices = active.startsWith('GROUP:')
       ? publicServices.filter((s) => getServiceGroup(s) === active.slice(6))
@@ -381,7 +381,7 @@
     const land = filtered.filter((s) => getServiceGroup(s) === 'املاک');
     const other = filtered.filter((s) => getServiceGroup(s) !== 'مسکن' && getServiceGroup(s) !== 'املاک');
     const sectionHtml = (title, color, list) => !list.length ? '' : `
-      <div style="margin:14px 0 8px; padding:8px 14px; border-right:4px solid ${color}; background:#f8fafc; border-radius:8px; font-weight:800; color:var(--text);">${title} (${J.toFaDigits(list.length)} خدمت)</div>
+      <div style="margin:14px 0 8px; padding:8px 14px; border-right:4px solid ${color}; background:#f8fafc; border-radius:8px; font-weight:800; color:var(--text);">${title}</div>
       ${list.map(renderRuleCardHtml).join('')}
     `;
 
@@ -514,7 +514,7 @@
       renderGroupOpt('📌 سایر موارد', oItems);
 
     const allOpts = state.services
-      .map((s) => `<option value="${escapeHtml(s.service_id)}">${escapeHtml(s.service_name)} (${escapeHtml(s.category)})</option>`)
+      .map((s) => `<option value="${escapeHtml(s.service_id)}">${escapeHtml(s.service_name)}</option>`)
       .join('');
     $('fbRelatedService').innerHTML = `<option value="">— عمومی / نامشخص —</option>${allOpts}`;
   }

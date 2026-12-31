@@ -1016,7 +1016,7 @@
       const listEl = $('caseMsgsList');
       if (!listEl) return;
       try {
-        const res = await API.getCaseMessages(state.currentTracked?.national_id, d.request_id);
+        const res = await API.getCaseMessages(state.currentTracked?.nid, state.currentTracked?.rid || d.request_id);
         const msgs = res.messages || [];
         if (!msgs.length) {
           listEl.innerHTML = '<span style="font-size:0.84rem; color:var(--text-muted);">هنوز پیامی ثبت نشده است.</span>';
@@ -1047,7 +1047,7 @@
       const btn = $('btnSendCaseMsg');
       btn.disabled = true;
       try {
-        await API.sendCaseMessage(state.currentTracked?.national_id, d.request_id, txt);
+        await API.sendCaseMessage(state.currentTracked?.nid, state.currentTracked?.rid || d.request_id, txt);
         input.value = '';
         showToast('پیام شما برای کارشناس پرونده ارسال شد.');
         await loadCaseMsgs();

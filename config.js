@@ -16,6 +16,11 @@ window.OFFICE_CONFIG = {
   // ساعات کاری فعلی (با داده API همگام‌سازی می‌شود)
   WORKING_DAYS_LABEL: 'شنبه تا چهارشنبه',
   WORKING_HOURS_LABEL: '۰۸:۰۰ تا ۱۳:۰۰',
+  BALE_CHANNEL_HANDLE: '@mrud_babolsar',
+  BALE_CHANNEL_URL: 'https://ble.ir/mrud_babolsar',
+  BALE_BOT_HANDLE: '@mrud_babolsar_bot',
+  BALE_BOT_URL: 'https://ble.ir/mrud_babolsar_bot',
+  PORTAL_URL: 'https://mrudbabolsar-byte.github.io/mrud-babolsar/',
   IN_PERSON_BLOCK_LABEL: '۰۸:۰۰ تا ۱۲:۰۰',
   FOLLOWUP_BLOCK_LABEL: '۱۲:۰۰ تا ۱۳:۰۰',
   BUFFER_MINUTES: 15,

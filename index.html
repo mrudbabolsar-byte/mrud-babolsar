@@ -697,7 +697,10 @@
         <div style="opacity:0.8; margin-top:3px;" id="footerHours">ساعات کاری: شنبه تا چهارشنبه، ۰۸:۰۰ تا ۱۳:۰۰ | پذیرش
           حضوری: ۰۸:۰۰ تا ۱۲:۰۰</div>
       </div>
-      <div style="opacity:0.8;">تمامی حقوق برای اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار محفوظ است.</div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+        <button type="button" id="btnOpenCharter" style="background:none; border:1px solid rgba(255,255,255,0.35); color:#fff; border-radius:8px; padding:4px 12px; font-size:0.8rem; cursor:pointer; font-family:inherit;">📜 منشور حقوق شهروندی و سلامت اداری</button>
+        <div style="opacity:0.8;">تمامی حقوق برای اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار محفوظ است.</div>
+      </div>
     </div>
   </footer>
 
@@ -746,6 +749,38 @@
   <script src="jalali.js?v=38"></script>
   <script src="api.js?v=38"></script>
   <script src="app.js?v=40"></script>
+
+  <!-- Modal منشور حقوق شهروندی و سلامت اداری -->
+  <div class="modal-backdrop" id="charterModal" role="dialog" aria-modal="true" aria-labelledby="charterTitle">
+    <div class="modal-card" style="max-width:680px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:12px;">
+        <h3 id="charterTitle" style="margin:0; color:var(--primary);">📜 منشور حقوق شهروندی و سلامت اداری</h3>
+        <button type="button" class="btn btn-outline" id="charterCloseBtn" style="padding:5px 12px;">بستن</button>
+      </div>
+      <div style="line-height:1.95; font-size:0.92rem;">
+        <p style="margin-top:0;">اداره راه و شهرسازی شهرستان بابلسر و فریدونکنار متعهد به ارائه خدمات شفاف، عادلانه و محترمانه به تمامی شهروندان است:</p>
+        <ul style="padding-right:20px; margin:8px 0;">
+          <li><strong>شفافیت کامل مدارک و مراحل:</strong> پیش از مراجعه، فهرست مدارک، مراحل و زمان تقریبی رسیدگی در دسترس است.</li>
+          <li><strong>رسیدگی عادلانه بر پایه نوبت:</strong> درخواست‌ها بر اساس زمان ثبت و مهلت قانونی رسیدگی می‌شوند و کد رهگیری اختصاصی صادر می‌شود.</li>
+          <li><strong>کاهش مراجعات غیرضروری:</strong> استعلام‌های اداری از طریق شبکه رسمی ارسال شده و برای سالمندان یا متقاضیان نیازمند راهنمایی، پذیرش کمکی فراهم است.</li>
+          <li><strong>سلامت مالی و پرداخت رسمی:</strong> تمامی پرداخت‌ها صرفاً از طریق فیش بانکی رسمی و شناسه پرداخت معتبر انجام می‌شود (پرداخت توسط شخص ثالث نیازمند وکالت‌نامه رسمی است).</li>
+          <li><strong>حفاظت از حریم خصوصی:</strong> اطلاعات هویتی و مدارک شما محرمانه نگهداری و صرفاً برای انجام روند قانونی پرونده استفاده می‌شود.</li>
+          <li><strong>حق نظرسنجی و رسیدگی مستقل:</strong> پس از تکمیل پرونده می‌توانید امتیاز و نظر خود را ثبت کنید؛ امتیازهای پایین به‌صورت مستقل توسط مدیریت بررسی می‌شوند.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var b = document.getElementById('btnOpenCharter');
+      var m = document.getElementById('charterModal');
+      var c = document.getElementById('charterCloseBtn');
+      if (b && m) b.addEventListener('click', function(){ m.classList.add('is-open'); });
+      if (c && m) c.addEventListener('click', function(){ m.classList.remove('is-open'); });
+      if (m) m.addEventListener('click', function(e){ if (e.target === m) m.classList.remove('is-open'); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && m) m.classList.remove('is-open'); });
+    })();
+  </script>
 </body>
 
 </html>

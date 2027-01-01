@@ -840,6 +840,12 @@
         <button type="button" class="btn btn-outline" id="btnCopyReqCode">کپی کد رهگیری</button>
         <button type="button" class="btn btn-outline" onclick="window.print()">چاپ رسید</button>
       </div>
+      ${res.bale_notify_url && /^https:\/\/ble\.ir\//i.test(String(res.bale_notify_url)) ? `
+      <div class="no-print" style="margin:0 auto 16px; max-width:460px; padding:12px 14px; border-radius:12px; border:1px solid #99f6e4; background:linear-gradient(135deg,#f0fdfa,#ecfdf5); text-align:center;">
+        <div style="font-weight:700; color:#115e59; font-size:0.92rem; margin-bottom:4px;">📲 فعال‌سازی اطلاع‌رسانی خودکار در بله</div>
+        <div style="color:#334155; font-size:0.8rem; line-height:1.6; margin-bottom:9px;">برای دریافت خودکار تغییر وضعیت و پیام‌های این درخواست، دکمه زیر را بزنید و در ربات فقط «شروع» را لمس کنید.</div>
+        <a href="${escapeHtml(String(res.bale_notify_url))}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display:inline-flex; align-items:center; justify-content:center; gap:6px; background:#0f766e; border-color:#0f766e; text-decoration:none;">فعال‌سازی پیام در بله ←</a>
+      </div>` : ''}
 
       <div class="summary-grid">
         <div class="summary-item"><span>نام خدمت</span><strong>${escapeHtml(res.service_name)}</strong></div>
